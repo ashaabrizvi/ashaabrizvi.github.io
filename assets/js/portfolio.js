@@ -66,26 +66,26 @@
 
   /* pipeline explorer */
   var STAGES = [
-    { id: 'Automate', ic: '01', sub: 'Cortex Code', title: 'Automate',
-      text: 'Turning 10+ recurring monthly deliveries into reusable, AI-assisted runs.',
-      points: ['Delivery workflows automated with Snowflake Cortex Code, with phased runs, checkpoints and resumability', 'Each month\'s SQL workflows generated from reusable templates', 'Turnaround cut by ~60%, with every AI-run step reviewed and approved by me'],
-      tags: ['Snowflake Cortex Code', 'SQL', 'Workflow automation', 'GenAI'] },
-    { id: 'Optimize', ic: '02', sub: 'SQL, cost', title: 'Optimize',
-      text: 'Making the workflows leaner and cheaper to run.',
-      points: ['Reviewed SQL workflows and stored procedures, removing redundant operations, repeated table rewrites and unnecessary steps', 'Analyzed query performance and warehouse utilization to improve execution efficiency and compute consumption', 'Reduced processing time and operational cost through workflow simplification and resource optimization'],
-      tags: ['Snowflake', 'SQL', 'Process optimization'] },
-    { id: 'Validate', ic: '03', sub: 'QC checks', title: 'Validate',
+    { id: 'Investigate', ic: '01', sub: 'Root cause', title: 'Investigate',
+      text: 'Finding out why a business metric moved.',
+      points: ['Broke down sales, orders and customer activity across customer segments, fulfilment types and basket sizes', 'Reconciled multiple data sources to tell genuine business trends from data-capture inconsistencies', 'Weekly and monthly comparisons to surface emerging trends, anomalies and the drivers of performance'],
+      tags: ['Root-cause analysis', 'Segment analysis', 'Business analytics', 'SQL'] },
+    { id: 'Validate', ic: '02', sub: 'QC checks', title: 'Validate',
       text: 'A 3-layer QC framework that runs every cycle, before anything reaches a client.',
       points: ['L1 structural: schema drift, column types, row counts vs the prior cycle', 'L2 integrity: nulls, duplicates, key uniqueness, distinct-value shifts', 'L3 business reasonableness: KPI variance vs prior week or month, segment coverage, outliers vs trend', 'Results saved as JSON summaries and compared across cycles'],
       tags: ['Data quality', 'SQL', 'Python', 'PySpark'] },
-    { id: 'Investigate', ic: '04', sub: 'KPIs', title: 'Investigate',
-      text: 'Finding out why a business metric moved.',
-      points: ['Analyzed KPIs such as sales, orders and customer activity across customer segments, fulfilment types and basket sizes', 'Reconciled multiple data sources to tell genuine business trends from data-capture inconsistencies', 'Weekly and monthly comparisons to surface emerging trends, anomalies and the drivers of performance'],
-      tags: ['KPI analysis', 'Root-cause analysis', 'Business analytics', 'SQL'] },
-    { id: 'Deliver', ic: '05', sub: 'Insights', title: 'Deliver',
+    { id: 'Deliver', ic: '03', sub: 'Insights', title: 'Deliver',
       text: 'Turning findings into something clients can act on.',
       points: ['Concise, client-ready weekly and monthly performance summaries', 'Executive updates and presentation storylines covering key trends, performance drivers and recommendations', 'Clear, structured, business-oriented communication that supports data-driven discussions'],
-      tags: ['Stakeholder communication', 'Executive updates', 'Recommendations'] }
+      tags: ['Stakeholder communication', 'Executive updates', 'Recommendations'] },
+    { id: 'Automate', ic: '04', sub: 'Cortex Code', title: 'Automate',
+      text: 'Turning 10+ recurring monthly deliveries into reusable, AI-assisted runs.',
+      points: ['Delivery workflows automated with Snowflake Cortex Code, with phased runs, checkpoints and resumability', 'Each month\'s SQL workflows generated from reusable templates', 'Turnaround cut by about 60%, with every AI-run step reviewed and approved by me'],
+      tags: ['Snowflake Cortex Code', 'SQL', 'Workflow automation', 'GenAI'] },
+    { id: 'Optimize', ic: '05', sub: 'SQL, cost', title: 'Optimize',
+      text: 'Making the workflows leaner and cheaper to run.',
+      points: ['Reviewed SQL workflows and stored procedures, removing redundant operations, repeated table rewrites and unnecessary steps', 'Analyzed query performance and warehouse utilization to improve execution efficiency and compute consumption', 'Reduced processing time and operational cost through workflow simplification and resource optimization'],
+      tags: ['Snowflake', 'SQL', 'Process optimization'] }
   ];
   var pipe = $('#pipe'), detail = $('#pipeDetail');
   function showStage(i) {
@@ -115,8 +115,8 @@
 
   /* skills */
   var SKILLS = [
-    ['KPI and root-cause analysis', 'Segment, trend and variance', 'Analytics'], ['Executive storytelling', 'Client-ready summaries', 'Analytics'], ['Excel', 'Analysis and modelling', 'Analytics'], ['PowerPoint', 'Storylines and decks', 'Analytics'],
-    ['Stakeholder communication', 'Client deliverables', 'Consulting'], ['Structured problem solving', 'Hypotheses to answers', 'Consulting'],
+    ['Root-cause analysis', 'Segment, trend and variance', 'Analytics'], ['Executive storytelling', 'Client-ready summaries', 'Analytics'], ['Power BI', 'Performance dashboards', 'Analytics'], ['Excel', 'Analysis and reporting', 'Analytics'], ['PowerPoint', 'Storylines and decks', 'Analytics'],
+    ['Stakeholder communication', 'Client deliverables', 'Consulting'], ['Structured problem solving', 'Finding what drives a number', 'Consulting'],
     ['SQL', 'CTEs, window functions', 'Data'], ['Python', 'Pandas', 'Data'], ['PySpark', 'Distributed processing', 'Data'], ['Snowflake', 'Including Cortex Code', 'Data'], ['Databricks', 'Lakehouse', 'Data'], ['AWS', 'S3, Redshift, EC2', 'Data'], ['Airflow', 'Orchestration', 'Data'], ['Oracle PL/SQL', 'Stored procedures', 'Data'],
     ['Data quality', 'Layered QC checks', 'Quality and AI'], ['GenAI / LLM integrations', 'AI-assisted automation', 'Quality and AI']
   ];
@@ -211,7 +211,19 @@
   });
   renderReading();
 
-  /* hero QC card */
+  /* hero KPI check: reveal one step at a time */
+  if (!reduce) {
+    var kc = $$('#kc .kc-row');
+    kc.forEach(function (r) { r.classList.add('pending'); });
+    var kcIO = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      kcIO.disconnect();
+      kc.forEach(function (r, i) { setTimeout(function () { r.classList.remove('pending'); }, 500 + i * 900); });
+    }, { threshold: 0.3 });
+    kcIO.observe($('#kc'));
+  }
+
+  /* QC demo card */
   // Dummy sample values only; [label, clean value, bad-refresh value or null]
   var LAYERS = [
     ['L1 structural', [['Schema drift', 'none', null], ['Column types', 'match', null], ['Rows vs prior', '+1.8%', '-37.4%']]],
