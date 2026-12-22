@@ -1,4 +1,4 @@
--- KPI diagnosis on the UCI Online Retail dataset (Snowflake syntax)
+-- Sales investigation on the UCI Online Retail dataset (Snowflake syntax)
 -- Table: online_retail(invoice_no, stock_code, quantity, unit_price, customer_id, country, invoice_ts)
 
 -- Product sales only: no duplicates, cancellations, fees or postage

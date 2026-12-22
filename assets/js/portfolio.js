@@ -66,10 +66,10 @@
 
   /* pipeline explorer */
   var STAGES = [
-    { id: 'Investigate', ic: '01', sub: 'KPIs', title: 'Investigate',
+    { id: 'Investigate', ic: '01', sub: 'Root cause', title: 'Investigate',
       text: 'Finding out why a business metric moved.',
-      points: ['Analyzed KPIs such as sales, orders and customer activity across customer segments, fulfilment types and basket sizes', 'Reconciled multiple data sources to tell genuine business trends from data-capture inconsistencies', 'Weekly and monthly comparisons to surface emerging trends, anomalies and the drivers of performance'],
-      tags: ['KPI analysis', 'Root-cause analysis', 'Business analytics', 'SQL'] },
+      points: ['Broke down sales, orders and customer activity across customer segments, fulfilment types and basket sizes', 'Reconciled multiple data sources to tell genuine business trends from data-capture inconsistencies', 'Weekly and monthly comparisons to surface emerging trends, anomalies and the drivers of performance'],
+      tags: ['Root-cause analysis', 'Segment analysis', 'Business analytics', 'SQL'] },
     { id: 'Validate', ic: '02', sub: 'QC checks', title: 'Validate',
       text: 'A 3-layer QC framework that runs every cycle, before anything reaches a client.',
       points: ['L1 structural: schema drift, column types, row counts vs the prior cycle', 'L2 integrity: nulls, duplicates, key uniqueness, distinct-value shifts', 'L3 business reasonableness: KPI variance vs prior week or month, segment coverage, outliers vs trend', 'Results saved as JSON summaries and compared across cycles'],
@@ -80,7 +80,7 @@
       tags: ['Stakeholder communication', 'Executive updates', 'Recommendations'] },
     { id: 'Automate', ic: '04', sub: 'Cortex Code', title: 'Automate',
       text: 'Turning 10+ recurring monthly deliveries into reusable, AI-assisted runs.',
-      points: ['Delivery workflows automated with Snowflake Cortex Code, with phased runs, checkpoints and resumability', 'Each month\'s SQL workflows generated from reusable templates', 'Turnaround cut by ~60%, with every AI-run step reviewed and approved by me'],
+      points: ['Delivery workflows automated with Snowflake Cortex Code, with phased runs, checkpoints and resumability', 'Each month\'s SQL workflows generated from reusable templates', 'Turnaround cut by about 60%, with every AI-run step reviewed and approved by me'],
       tags: ['Snowflake Cortex Code', 'SQL', 'Workflow automation', 'GenAI'] },
     { id: 'Optimize', ic: '05', sub: 'SQL, cost', title: 'Optimize',
       text: 'Making the workflows leaner and cheaper to run.',
@@ -115,8 +115,8 @@
 
   /* skills */
   var SKILLS = [
-    ['KPI and root-cause analysis', 'Segment, trend and variance', 'Analytics'], ['Executive storytelling', 'Client-ready summaries', 'Analytics'], ['Power BI', 'KPI dashboards', 'Analytics'], ['Excel', 'Analysis and reporting', 'Analytics'], ['PowerPoint', 'Storylines and decks', 'Analytics'],
-    ['Stakeholder communication', 'Client deliverables', 'Consulting'], ['Structured problem solving', 'Finding what drives a KPI', 'Consulting'],
+    ['Root-cause analysis', 'Segment, trend and variance', 'Analytics'], ['Executive storytelling', 'Client-ready summaries', 'Analytics'], ['Power BI', 'Performance dashboards', 'Analytics'], ['Excel', 'Analysis and reporting', 'Analytics'], ['PowerPoint', 'Storylines and decks', 'Analytics'],
+    ['Stakeholder communication', 'Client deliverables', 'Consulting'], ['Structured problem solving', 'Finding what drives a number', 'Consulting'],
     ['SQL', 'CTEs, window functions', 'Data'], ['Python', 'Pandas', 'Data'], ['PySpark', 'Distributed processing', 'Data'], ['Snowflake', 'Including Cortex Code', 'Data'], ['Databricks', 'Lakehouse', 'Data'], ['AWS', 'S3, Redshift, EC2', 'Data'], ['Airflow', 'Orchestration', 'Data'], ['Oracle PL/SQL', 'Stored procedures', 'Data'],
     ['Data quality', 'Layered QC checks', 'Quality and AI'], ['GenAI / LLM integrations', 'AI-assisted automation', 'Quality and AI']
   ];

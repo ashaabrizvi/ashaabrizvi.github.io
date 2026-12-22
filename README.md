@@ -1,6 +1,6 @@
 # ashaabrizvi.com
 
-Personal portfolio of Ashaab Rizvi, Associate, Business Analytics at Bain & Company. Live at [ashaabrizvi.com](https://ashaabrizvi.com).
+Personal portfolio of Ashaab Rizvi, Data & Analytics Consultant. Live at [ashaabrizvi.com](https://ashaabrizvi.com).
 
 ## Stack
 

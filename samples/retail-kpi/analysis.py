@@ -1,4 +1,4 @@
-"""Why did December sales fall 58%? A KPI diagnosis on public retail data.
+"""Why did December sales fall 58%? A sample case on public retail data.
 
 Data: Online Retail, UCI Machine Learning Repository (CC BY 4.0), doi.org/10.24432/C5BW33
 Run:  python analysis.py online-retail.csv > ../../_data/retail_kpi.json

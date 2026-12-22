@@ -22,14 +22,14 @@ layout: null
 <meta property="og:image" content="{{ '/assets/og/og-image.png' | absolute_url }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ashaab Rizvi, Associate, Business Analytics at Bain &amp; Company">
+<meta property="og:image:alt" content="Ashaab Rizvi, Data &amp; Analytics Consultant">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ site.title }}">
 <meta name="twitter:description" content="{{ site.description }}">
 <meta name="twitter:image" content="{{ '/assets/og/og-image.png' | absolute_url }}">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Ashaab Rizvi","jobTitle":"Associate, Business Analytics","worksFor":{"@type":"Organization","name":"Bain & Company"},"url":{{ site.url | jsonify }},"sameAs":[{{ site.linkedin_url | jsonify }}]}
+{"@context":"https://schema.org","@type":"Person","name":"Ashaab Rizvi","jobTitle":"Associate, Business Analytics","hasOccupation":{"@type":"Occupation","name":"Data & Analytics Consultant"},"worksFor":{"@type":"Organization","name":"Bain & Company"},"url":{{ site.url | jsonify }},"sameAs":[{{ site.linkedin_url | jsonify }}]}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,9 +63,9 @@ layout: null
 
 <main id="top">
 <section class="hero">
-  <p class="eyebrow"><span class="pulse"></span> Associate, Business Analytics at Bain &amp; Company</p>
+  <p class="eyebrow"><span class="pulse"></span> Data &amp; Analytics Consultant</p>
   <h1>Ashaab <span class="grad">Rizvi</span></h1>
-  <p class="lead">I find out <b>why business numbers move</b> and turn large-scale retail and consumer data into <b>clear, client-ready recommendations</b>.</p>
+  <p class="lead">I help retail and consumer businesses <b>trust their data</b> and <b>make better decisions</b> with it. Currently at Bain &amp; Company, previously at Accenture.</p>
   <div class="cta">
     <a class="btn primary" href="#work">See my work</a>
     {% comment %} TODO: resume button shows once resume_ready is true in _config.yml {% endcomment %}
@@ -74,7 +74,7 @@ layout: null
     <a class="btn ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="term kc" id="kc">
-    <div class="term-bar"><i></i><i></i><i></i><span>kpi_check · public retail data</span></div>
+    <div class="term-bar"><i></i><i></i><i></i><span>sample case · public retail data</span></div>
     <div class="kc-body">
       <p class="kc-q">December sales fell 58%. Is it real?</p>
       <div class="kc-row"><div><span>As reported</span><b>-58%</b></div><small>Full November against 8 days of December</small></div>
@@ -84,9 +84,9 @@ layout: null
     <div class="kc-foot"><span class="qc-status kc-row">Not a real drop. Sales were flat.</span><a class="btn" href="{{ '/retail-kpi/' | relative_url }}">See the full analysis</a></div>
   </div>
   <dl class="stats">
-    <div><dt data-count="4" data-suffix="+">0</dt><dd>years in data</dd></div>
+    <div><dt data-count="5">0</dt><dd>years in data</dd></div>
     <div><dt data-count="10" data-suffix="+">0</dt><dd>clients supported</dd></div>
-    <div><dt data-count="60" data-prefix="~" data-suffix="%">0</dt><dd>faster turnaround</dd></div>
+    <div><dt data-count="60" data-suffix="%">0</dt><dd>faster turnaround (approx.)</dd></div>
   </dl>
 </section>
 
@@ -96,9 +96,9 @@ layout: null
   <div class="cases">
     <article class="case card spot">
       <span class="case-tag">Analytics</span>
-      <h3>KPI root-cause diagnosis</h3>
+      <h3>Finding the real story behind sales swings</h3>
       <dl>
-        <dt>Problem</dt><dd>Sudden swings in sales, orders and customer KPIs: a real business trend, or a data-capture issue?</dd>
+        <dt>Problem</dt><dd>Sales, orders and customer numbers moved suddenly. Was it a real business trend, or a data error?</dd>
         <dt>What I did</dt><dd>Source reconciliation with segment, fulfilment and basket-size breakdowns, and weekly versus monthly views to find when a shift began.</dd>
         <dt>Result</dt><dd class="res">False swings were caught before delivery, so clients saw real trends instead of data errors.</dd>
       </dl>
@@ -109,7 +109,7 @@ layout: null
       <dl>
         <dt>Problem</dt><dd>10+ recurring monthly client deliveries ran on long, manual runbooks, and each month's SQL was rebuilt by hand.</dd>
         <dt>What I built</dt><dd>Snowflake Cortex Code workflows with phased runs, checkpoints and resumability, plus each month's SQL generated from reusable templates. I review and approve every step.</dd>
-        <dt>Result</dt><dd class="res">~60% faster turnaround across 10+ deliveries.</dd>
+        <dt>Result</dt><dd class="res">About 60% faster turnaround across more than 10 deliveries.</dd>
       </dl>
     </article>
     <article class="case card spot">
@@ -169,16 +169,16 @@ layout: null
         <div><h3>Associate, Business Analytics</h3><p class="org">Bain &amp; Company</p></div>
         <span class="when">Jun 2025 to Present</span>
       </header>
-      <p class="impact">Explained KPI movements to clients and kept false swings out of their reports, while cutting delivery turnaround by ~60%.</p>
-      <div class="chips mono"><span>Snowflake</span><span>Cortex Code</span><span>SQL</span><span>Python</span><span>PySpark</span><span>Data quality</span><span>Business analytics</span><span>KPI analysis</span><span>GenAI</span></div>
+      <p class="impact">Turned large-scale consumer data into client-ready answers, kept data errors out of client reports, and cut delivery turnaround by about 60%.</p>
+      <div class="chips mono"><span>Client deliverables</span><span>Business analytics</span><span>Data quality</span><span>Snowflake</span><span>SQL</span><span>Python</span><span>PySpark</span><span>GenAI</span></div>
       <div class="acc">
         <button class="acc-item" aria-expanded="false"><span>Details</span><i></i></button>
         <div class="acc-body"><div><ul>
-          <li>Diagnosed KPI swings in sales, orders and customers by segment, fulfilment type and basket size, reconciling sources to separate real business trends from data-capture issues before they reached client reports.</li>
-          <li>Turned findings into weekly and monthly client-ready performance summaries and executive storylines on trends, drivers and recommendations.</li>
-          <li>Automated 10+ recurring monthly client deliveries with Snowflake Cortex Code and templated SQL (phased, checkpointed, resumable runs), cutting turnaround by ~60% and freeing time for analysis.</li>
-          <li>Designed a 3-layer QC framework (structural, integrity, KPI variance) run every cycle, catching schema drift, nulls, duplicates and missing periods before delivery for 10+ clients.</li>
-          <li>Tuned SQL and stored procedures with query profiles, removing redundant rewrites and cutting compute cost.</li>
+          <li>Found out why sales, orders and customer numbers moved by segment, fulfilment type and basket size, separating real trends from data errors before they reached client reports.</li>
+          <li>Turned findings into weekly and monthly client-ready summaries and executive storylines on trends, drivers and recommendations.</li>
+          <li>Automated more than 10 monthly client deliveries with Snowflake Cortex Code and reusable SQL templates, cutting turnaround by about 60%.</li>
+          <li>Designed a three-layer data quality framework that catches structure changes, missing or duplicate records and unusual results before delivery to more than 10 clients.</li>
+          <li>Tuned SQL and stored procedures, removing repeated work and cutting compute cost.</li>
         </ul></div></div>
       </div>
       <p class="note"><b>Ways of working.</b> Human-in-the-loop: AI runs the steps, I review and approve every output.</p>
@@ -190,12 +190,12 @@ layout: null
         <div><h3>Data Engineering Analyst</h3><p class="org">Accenture</p></div>
         <span class="when">Jan 2022 to May 2025</span>
       </header>
-      <p class="impact">Built Power BI dashboards for KPI tracking and the AWS pipelines behind 20TB+ of data, with 40% faster queries.</p>
+      <p class="impact">Built Power BI dashboards for performance tracking and the AWS pipelines behind more than 20 TB of data, with 40% faster queries.</p>
       <div class="chips mono"><span>Power BI</span><span>AWS S3</span><span>Redshift</span><span>AWS Data Pipeline</span><span>Python</span><span>Oracle PL/SQL</span></div>
       <div class="acc">
         <button class="acc-item" aria-expanded="false"><span>Details</span><i></i></button>
         <div class="acc-body"><div><ul>
-          <li>Designed and built interactive Power BI dashboards to track KPIs, improving reporting efficiency by 25%.</li>
+          <li>Designed and built interactive Power BI dashboards for business performance tracking, improving reporting efficiency by 25%.</li>
           <li>Integrated healthcare vendor data on AWS and analyzed commercial sales data.</li>
           <li>Designed and ran data processing pipelines in AWS using Python, Redshift and AWS Data Pipeline, handling over 20 TB of data.</li>
           <li>Secured API calls with token-based authentication to protect the integrity of data written to Amazon Redshift.</li>
@@ -294,7 +294,7 @@ layout: null
 <section id="contact" class="section reveal">
   <div class="contact card spot">
     <h2>Let's talk data.</h2>
-    <p>Happy to connect about business analytics, data quality and AI-assisted automation.</p>
+    <p>Happy to connect about data and analytics consulting, data quality and AI-assisted automation.</p>
     <div class="cta center">
       <a class="btn primary" href="mailto:{{ site.email }}">Email me</a>
       <button class="btn" id="copyMail" data-mail="{{ site.email }}">Copy email</button>
