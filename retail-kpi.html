@@ -1,0 +1,96 @@
+---
+layout: null
+permalink: /retail-kpi/
+---
+{% assign k = site.data.retail_kpi %}<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did December sales fall 58%? | Ashaab Rizvi</title>
+<meta name="description" content="A KPI diagnosis on public retail data: a 58% sales drop that turns out to be flat once trading days and one cancelled order are accounted for.">
+<link rel="canonical" href="{{ '/retail-kpi/' | absolute_url }}">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why did December sales fall 58%?">
+<meta property="og:description" content="A KPI diagnosis on public retail data by Ashaab Rizvi.">
+<meta property="og:url" content="{{ '/retail-kpi/' | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/og/og-image.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Ashaab Rizvi, home"><span class="brand-mark">AR</span><span class="brand-name">Ashaab Rizvi</span></a>
+  <nav class="nav-links" aria-label="Site"><a href="{{ '/#work' | relative_url }}">Back to portfolio</a></nav>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<main class="kpi-page">
+  <span class="kicker">Public sample / KPI diagnosis</span>
+  <h1>Why did December sales fall 58%?</h1>
+  <p class="kpi-answer"><b>They didn't.</b> Sales were flat. The data stops on 9 December, and one £168,470 order in it was cancelled 12 minutes after it was placed.</p>
+
+  <section class="card">
+    <h2>Monthly product sales</h2>
+    <p class="kpi-cap">In £ million. December 2011 covers only 8 trading days, against 26 in November.</p>
+    <div class="kpi-months" id="months" role="img" aria-label="Monthly product sales from December 2010 to December 2011. November 2011 is the peak at £1.45 million; December 2011 shows £614 thousand but is incomplete."></div>
+  </section>
+
+  <section class="card">
+    <h2>Three ways to read the same month</h2>
+    <div class="filters" id="steps" role="group" aria-label="Choose a comparison"></div>
+    <div class="kpi-view" id="view" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>What did change underneath</h2>
+    <p class="kpi-cap">1 to 9 December against 1 to 9 November, cancelled order removed.</p>
+    <div class="kpi-scroll"><table class="kpi-table">
+      <thead><tr><th>Sales from</th><th>November</th><th>December</th><th>Difference</th></tr></thead>
+      <tbody id="splits"></tbody>
+    </table></div>
+    <p>Sales from new customers fell 44%, and returning customers made up most of the gap. That is the movement worth a follow-up, and the headline number hides it.</p>
+  </section>
+
+  <section class="card">
+    <h2>What I would recommend</h2>
+    <ol>
+      <li><b>Hold the headline.</b> Do not report December against a full November until the month closes.</li>
+      <li><b>Confirm very large orders before reporting.</b> One order moved the growth rate by 38 points.</li>
+      <li><b>Look into new-customer sales.</b> Check acquisition activity in early December before the gap widens.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Method and limits</h2>
+    <ul>
+      <li>Started from 541,909 rows and removed 5,268 exact duplicates.</li>
+      <li>Kept product sales only: no cancellations, fees, postage or manual adjustments.</li>
+      <li>Both nine-day windows have 8 trading days, but 9 December ends at 12:50, so December is slightly understated.</li>
+      <li>Taking off every cancellation, not just the large one, gives +1.6%. The conclusion holds.</li>
+      <li>"New" means a customer's first order in this dataset, which starts in December 2010.</li>
+    </ul>
+    <p>Data: Chen, D. (2015), <a href="https://doi.org/10.24432/C5BW33" target="_blank" rel="noopener">Online Retail</a>, UCI Machine Learning Repository, CC BY 4.0. A UK online retailer, not a client.</p>
+    <div class="cta">
+      <a class="btn" href="{{ '/samples/retail-kpi/queries.sql' | relative_url }}">SQL</a>
+      <a class="btn" href="{{ '/samples/retail-kpi/analysis.py' | relative_url }}">Python</a>
+      <a class="btn ghost" href="{{ '/#work' | relative_url }}">Back to portfolio</a>
+    </div>
+  </section>
+</main>
+<footer class="foot">Ashaab Rizvi · <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></footer>
+<script>window.KPI = {{ k | jsonify }};</script>
+<script src="{{ '/assets/js/retail-kpi.js' | relative_url }}" defer></script>
+</body>
+</html>

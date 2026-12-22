@@ -73,10 +73,15 @@ layout: null
     <a class="btn" href="mailto:{{ site.email }}">Get in touch</a>
     <a class="btn ghost" href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <div class="term qc" id="qc">
-    <div class="term-bar"><i></i><i></i><i></i><span>qc_report.json · sample</span></div>
-    <div class="qc-body" id="qcRows"></div>
-    <div class="qc-foot"><span class="qc-status" id="qcStatus" role="status" aria-live="polite"></span><button class="btn" id="qcBtn" type="button">Simulate a bad refresh</button></div>
+  <div class="term kc" id="kc">
+    <div class="term-bar"><i></i><i></i><i></i><span>kpi_check · public retail data</span></div>
+    <div class="kc-body">
+      <p class="kc-q">December sales fell 58%. Is it real?</p>
+      <div class="kc-row"><div><span>As reported</span><b>-58%</b></div><small>Full November against 8 days of December</small></div>
+      <div class="kc-row"><div><span>Same trading days</span><b>+38%</b></div><small>Better, but one order looks wrong</small></div>
+      <div class="kc-row"><div><span>Cancelled order removed</span><b>+0.5%</b></div><small>£168k order, cancelled after 12 minutes</small></div>
+    </div>
+    <div class="kc-foot"><span class="qc-status kc-row">Not a real drop. Sales were flat.</span><a class="btn" href="{{ '/retail-kpi/' | relative_url }}">See the full analysis</a></div>
   </div>
   <dl class="stats">
     <div><dt data-count="4" data-suffix="+">0</dt><dd>years in data</dd></div>
@@ -95,7 +100,7 @@ layout: null
       <dl>
         <dt>Problem</dt><dd>Sudden swings in sales, orders and customer KPIs: a real business trend, or a data-capture issue?</dd>
         <dt>What I did</dt><dd>Source reconciliation with segment, fulfilment and basket-size breakdowns, and weekly versus monthly views to find when a shift began.</dd>
-        <dt>Result</dt><dd class="res">A clear call on real trend versus capture issue, turned into client-ready summaries and executive storylines.</dd>
+        <dt>Result</dt><dd class="res">False swings were caught before delivery, so clients saw real trends instead of data errors.</dd>
       </dl>
     </article>
     <article class="case card spot">
@@ -118,6 +123,13 @@ layout: null
     </article>
   </div>
 
+  <article class="sample card spot">
+    <div><span class="case-tag">Public sample</span>
+      <h3>Why did December sales fall 58%?</h3>
+      <p>The same method on open retail data, with the SQL and Python. The drop disappears once the days match and one cancelled order comes out.</p></div>
+    <a class="btn primary" href="{{ '/retail-kpi/' | relative_url }}">Read the analysis</a>
+  </article>
+
   <div class="arch card" aria-labelledby="archTitle">
     <h3 id="archTitle">How the delivery engine fits together</h3>
     <ol class="arch-flow">
@@ -132,10 +144,19 @@ layout: null
     </ol>
     <p class="arch-fail"><span>If any check fails</span> The run holds at its checkpoint. I investigate, fix and resume. Nothing ships until all three layers pass.</p>
   </div>
+
+  <div class="qc-demo card">
+    <div><h3>See the QC framework run</h3><p>Three layers of checks run on every refresh. Break one and watch where it gets caught. Sample values only.</p></div>
+    <div class="term qc" id="qc">
+      <div class="term-bar"><i></i><i></i><i></i><span>qc_report.json · sample</span></div>
+      <div class="qc-body" id="qcRows"></div>
+      <div class="qc-foot"><span class="qc-status" id="qcStatus" role="status" aria-live="polite"></span><button class="btn" id="qcBtn" type="button">Simulate a bad refresh</button></div>
+    </div>
+  </div>
 </section>
 
 <section id="pipeline" class="section reveal">
-  <div class="section-head"><span class="kicker">02 / How I work</span><h2>One delivery cycle, five stages. Click a stage.</h2></div>
+  <div class="section-head"><span class="kicker">02 / How I work</span><h2>From question to answer, in five steps.</h2></div>
   <div class="pipe" id="pipe" role="tablist" aria-label="Delivery stages"></div>
   <div class="pipe-detail card spot" id="pipeDetail" aria-live="polite"></div>
 </section>
@@ -148,12 +169,12 @@ layout: null
         <div><h3>Associate, Business Analytics</h3><p class="org">Bain &amp; Company</p></div>
         <span class="when">Jun 2025 to Present</span>
       </header>
-      <p class="impact">Turned KPI movements into client-ready insights for 10+ clients, on monthly deliveries automated with a 3-layer QC framework that cut turnaround by ~60%.</p>
+      <p class="impact">Explained KPI movements to clients and kept false swings out of their reports, while cutting delivery turnaround by ~60%.</p>
       <div class="chips mono"><span>Snowflake</span><span>Cortex Code</span><span>SQL</span><span>Python</span><span>PySpark</span><span>Data quality</span><span>Business analytics</span><span>KPI analysis</span><span>GenAI</span></div>
       <div class="acc">
         <button class="acc-item" aria-expanded="false"><span>Details</span><i></i></button>
         <div class="acc-body"><div><ul>
-          <li>Diagnosed KPI swings in sales, orders and customers by segment, fulfilment type and basket size, reconciling sources to separate real business trends from data-capture issues.</li>
+          <li>Diagnosed KPI swings in sales, orders and customers by segment, fulfilment type and basket size, reconciling sources to separate real business trends from data-capture issues before they reached client reports.</li>
           <li>Turned findings into weekly and monthly client-ready performance summaries and executive storylines on trends, drivers and recommendations.</li>
           <li>Automated 10+ recurring monthly client deliveries with Snowflake Cortex Code and templated SQL (phased, checkpointed, resumable runs), cutting turnaround by ~60% and freeing time for analysis.</li>
           <li>Designed a 3-layer QC framework (structural, integrity, KPI variance) run every cycle, catching schema drift, nulls, duplicates and missing periods before delivery for 10+ clients.</li>
@@ -161,7 +182,7 @@ layout: null
         </ul></div></div>
       </div>
       <p class="note"><b>Ways of working.</b> Human-in-the-loop: AI runs the steps, I review and approve every output.</p>
-      <p class="note"><b>What's next.</b> Expanding AI-assisted operational workflows, automating recurring reporting and quality-control processes, and building performance dashboards for better operational visibility and decision-making.</p>
+      <p class="note"><b>What's next.</b> Extending AI-assisted workflows and quality checks to more recurring reports.</p>
     </article>
 
     <article class="job card spot">
@@ -169,11 +190,13 @@ layout: null
         <div><h3>Data Engineering Analyst</h3><p class="org">Accenture</p></div>
         <span class="when">Jan 2022 to May 2025</span>
       </header>
-      <p class="impact">Ran AWS pipelines over 20TB+, delivering 40% faster queries and 50% more efficient operations.</p>
-      <div class="chips mono"><span>AWS S3</span><span>Redshift</span><span>AWS Data Pipeline</span><span>Python</span><span>Oracle PL/SQL</span></div>
+      <p class="impact">Built Power BI dashboards for KPI tracking and the AWS pipelines behind 20TB+ of data, with 40% faster queries.</p>
+      <div class="chips mono"><span>Power BI</span><span>AWS S3</span><span>Redshift</span><span>AWS Data Pipeline</span><span>Python</span><span>Oracle PL/SQL</span></div>
       <div class="acc">
         <button class="acc-item" aria-expanded="false"><span>Details</span><i></i></button>
         <div class="acc-body"><div><ul>
+          <li>Designed and built interactive Power BI dashboards to track KPIs, improving reporting efficiency by 25%.</li>
+          <li>Integrated healthcare vendor data on AWS and analyzed commercial sales data.</li>
           <li>Designed and ran data processing pipelines in AWS using Python, Redshift and AWS Data Pipeline, handling over 20 TB of data.</li>
           <li>Secured API calls with token-based authentication to protect the integrity of data written to Amazon Redshift.</li>
           <li>Reworked data management frameworks on AWS S3 for high-volume workloads and optimized ETL pipelines, improving query efficiency by 40%.</li>

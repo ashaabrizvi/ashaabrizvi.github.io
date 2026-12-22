@@ -1,0 +1,147 @@
+{
+  "rows_raw": 541909,
+  "duplicates_removed": 5268,
+  "data_ends": "2011-12-09 12:50:00",
+  "monthly": [
+    {
+      "month": "2010-12",
+      "revenue": 775572
+    },
+    {
+      "month": "2011-01",
+      "revenue": 670362
+    },
+    {
+      "month": "2011-02",
+      "revenue": 507783
+    },
+    {
+      "month": "2011-03",
+      "revenue": 689708
+    },
+    {
+      "month": "2011-04",
+      "revenue": 515355
+    },
+    {
+      "month": "2011-05",
+      "revenue": 739914
+    },
+    {
+      "month": "2011-06",
+      "revenue": 737559
+    },
+    {
+      "month": "2011-07",
+      "revenue": 688145
+    },
+    {
+      "month": "2011-08",
+      "revenue": 724197
+    },
+    {
+      "month": "2011-09",
+      "revenue": 1028314
+    },
+    {
+      "month": "2011-10",
+      "revenue": 1103311
+    },
+    {
+      "month": "2011-11",
+      "revenue": 1452113
+    },
+    {
+      "month": "2011-12",
+      "revenue": 614488
+    }
+  ],
+  "reported": {
+    "nov": {
+      "revenue": 1452113,
+      "orders": 2751,
+      "aov": 527.85,
+      "trading_days": 26
+    },
+    "dec": {
+      "revenue": 614488,
+      "orders": 816,
+      "aov": 753.05,
+      "trading_days": 8
+    },
+    "change_pct": -57.7
+  },
+  "same_days": {
+    "nov": {
+      "revenue": 443856,
+      "orders": 776,
+      "aov": 571.98,
+      "trading_days": 8
+    },
+    "dec": {
+      "revenue": 614488,
+      "orders": 816,
+      "aov": 753.05,
+      "trading_days": 8
+    },
+    "change_pct": 38.4
+  },
+  "cleaned": {
+    "nov": {
+      "revenue": 443856,
+      "orders": 776,
+      "aov": 571.98,
+      "trading_days": 8
+    },
+    "dec": {
+      "revenue": 446018,
+      "orders": 815,
+      "aov": 547.26,
+      "trading_days": 8
+    },
+    "change_pct": 0.5
+  },
+  "cancelled_order": {
+    "value": 168470,
+    "quantity": 80995,
+    "placed": "2011-12-09 09:15:00",
+    "cancelled": "2011-12-09 09:27:00",
+    "invoice": "581483",
+    "cancel_invoice": "C581484"
+  },
+  "by_customer": [
+    {
+      "name": "New customers",
+      "nov": 47622,
+      "dec": 26658,
+      "diff": -20964
+    },
+    {
+      "name": "No customer ID",
+      "nov": 92337,
+      "dec": 102260,
+      "diff": 9923
+    },
+    {
+      "name": "Returning customers",
+      "nov": 303897,
+      "dec": 317100,
+      "diff": 13203
+    }
+  ],
+  "by_market": [
+    {
+      "name": "International",
+      "nov": 35281,
+      "dec": 43211,
+      "diff": 7929
+    },
+    {
+      "name": "United Kingdom",
+      "nov": 408574,
+      "dec": 402807,
+      "diff": -5767
+    }
+  ],
+  "net_of_all_cancellations_pct": 1.6
+}

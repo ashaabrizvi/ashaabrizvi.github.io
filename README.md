@@ -6,6 +6,7 @@ Personal portfolio of Ashaab Rizvi, Associate, Business Analytics at Bain & Comp
 
 - Jekyll on GitHub Pages, served from the `main` branch with a custom domain (`CNAME`)
 - One page: `index.html`, styled by `assets/css/portfolio.css`, made interactive by `assets/js/portfolio.js` (plain JavaScript, no frameworks)
+- Public sample at `/retail-kpi/`: `retail-kpi.html`, with its code in `samples/retail-kpi/` and results in `_data/retail_kpi.json`
 - Content data in `_data/`: `books.yml` (reading list), `reading.yml` (current reads and favourites), `certs.yml` (certifications)
 - Site settings in `_config.yml`: resume toggle, Kaggle link, analytics code
 
