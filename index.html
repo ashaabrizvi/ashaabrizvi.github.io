@@ -264,30 +264,11 @@ layout: null
     {% endfor %}
   </div>
   {% endif %}
-  <h3 class="r-head">Six favourites</h3>
+  <h3 class="r-head">Favourites</h3>
   <div class="books">
     {% for t in site.data.reading.favourites %}{% assign b = site.data.books | where: "title", t | first %}{% if b %}
     <div class="book"><b>{{ b.title }}</b><span class="by">{{ b.author }}</span></div>
     {% endif %}{% endfor %}
-  </div>
-  <button class="btn r-toggle" id="rToggle" aria-expanded="false" aria-controls="rAll">See all {{ site.data.books.size }} books</button>
-
-  <div id="rAll" hidden>
-    <p class="sub">I read across mindset, money, ideas and spirit. Filter the shelf, search it, or let it pick my next book.</p>
-    <div class="r-stats" id="rStats"></div>
-    <div class="r-bar">
-      <input id="rSearch" type="search" placeholder="Search title or author" aria-label="Search books">
-      <select id="rSort" aria-label="Sort books">
-        <option value="title">Title A to Z</option>
-        <option value="pages">Longest first</option>
-      </select>
-      <button class="btn" id="rPick">Pick my next read</button>
-    </div>
-    <div class="filters" id="rStatus" role="group" aria-label="Filter by status"></div>
-    <div class="filters" id="rTheme" role="group" aria-label="Filter by theme"></div>
-    <div class="pick card" id="rPickOut" hidden></div>
-    <div class="books" id="books"></div>
-    <p class="empty" id="rEmpty" hidden>No books match. Try a different filter.</p>
   </div>
 </section>
 
@@ -309,7 +290,6 @@ layout: null
 
 <footer class="foot">© <span id="yr">2026</span> Ashaab Rizvi · <a href="{{ site.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></footer>
 
-<script>window.BOOKS = {{ site.data.books | jsonify }};</script>
 <script src="{{ '/assets/js/portfolio.js' | relative_url }}" defer></script>
 </body>
 </html>
